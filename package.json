@@ -1,0 +1,12 @@
+{
+  "name": "firerule",
+  "version": "1.0.0",
+  "description": "A static web app that simulates firewall ACL rule evaluation with first-match-wins semantics, proper CIDR bitwise matching, and rule quality analysis (shadowed, redundant, overly-permissive rules).",
+  "main": "acl.js",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT",
+  "author": "Hanaan Mir",
+  "private": true
+}
