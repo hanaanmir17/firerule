@@ -1,5 +1,7 @@
 # FireRule
 
+[![Portfolio Projects](https://img.shields.io/badge/Portfolio-Projects-2088FF?style=flat-square&logo=github&logoColor=white)](https://github.com/users/hanaanmir17/projects/2)
+
 FireRule is a static web app that simulates how a real firewall or router evaluates an **Access Control List (ACL)**. You build an ordered list of permit/deny rules, then test individual packets or a whole batch of packets against them to see exactly which rule fires and why. It also runs static analysis on the rule list itself to catch common ACL authoring mistakes: shadowed rules, redundant rules, and overly permissive rules.
 
 It is built with plain HTML, CSS, and vanilla JavaScript — no framework, no build step. Open `index.html` and it runs, or drop the folder onto GitHub Pages.
