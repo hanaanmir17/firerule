@@ -421,6 +421,20 @@ test('overly-permissive detection: flags source=any, destination=any, port=any',
   assert.equal(findings[0].index, 0);
 });
 
+test('overly-permissive detection: recognises other ways of writing "any"', () => {
+  const rule = { action: 'permit', protocol: 'tcp', source: '0.0.0.0/0', destination: '0.0.0.0/0' };
+  ['any', '', '0-65535', '1-65535'].forEach((port) => {
+    assert.equal(ACL.findOverlyPermissiveRules([{ ...rule, port }]).length, 1, `port "${port}"`);
+  });
+});
+
+test('overly-permissive detection: a rule with an invalid address is NOT flagged', () => {
+  const rules = [
+    { action: 'permit', protocol: 'tcp', source: 'nonsense', destination: 'any', port: 'any' }
+  ];
+  assert.equal(ACL.findOverlyPermissiveRules(rules).length, 0);
+});
+
 test('overly-permissive detection: a rule with a specific port is NOT flagged', () => {
   const rules = [
     { action: 'permit', protocol: 'tcp', source: 'any', destination: 'any', port: '443' }

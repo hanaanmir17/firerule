@@ -460,7 +460,8 @@
   }
 
   /**
-   * Flag any rule whose source, destination, and port are ALL "any".
+   * Flag any rule whose source, destination, and port are ALL "any",
+   * including equivalent spellings such as 0.0.0.0/0 and ports 0-65535.
    * This is a strong "review this rule" signal regardless of protocol or
    * action, per the spec: source=any AND destination=any AND port=any.
    * For icmp rules (where port is not applicable) the port condition is
@@ -472,10 +473,10 @@
     if (!Array.isArray(rules)) return [];
     var findings = [];
     rules.forEach(function (rule, index) {
-      var sourceIsAny = typeof rule.source === 'string' && rule.source.trim().toLowerCase() === 'any';
-      var destIsAny = typeof rule.destination === 'string' && rule.destination.trim().toLowerCase() === 'any';
-      var portIsAny = rule.protocol === 'icmp' ||
-        (typeof rule.port === 'string' && rule.port.trim().toLowerCase() === 'any');
+      var sourceIsAny = isSubsetCidr('any', rule.source);
+      var destIsAny = isSubsetCidr('any', rule.destination);
+      // Port 0 is reserved, so 1-65535 already covers all real traffic.
+      var portIsAny = rule.protocol === 'icmp' || isPortSubset('1-65535', rule.port);
       if (sourceIsAny && destIsAny && portIsAny) {
         findings.push({ index: index, rule: rule });
       }
